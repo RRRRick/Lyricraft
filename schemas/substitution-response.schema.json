@@ -1,0 +1,318 @@
+{
+  "$defs": {
+    "Alignment": {
+      "additionalProperties": false,
+      "properties": {
+        "bindings": {
+          "items": {
+            "$ref": "#/$defs/Binding"
+          },
+          "title": "Bindings",
+          "type": "array"
+        },
+        "constraint_version": {
+          "anyOf": [
+            {
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Constraint Version"
+        },
+        "confirmed": {
+          "default": false,
+          "title": "Confirmed",
+          "type": "boolean"
+        },
+        "note": {
+          "default": "",
+          "title": "Note",
+          "type": "string"
+        }
+      },
+      "title": "Alignment",
+      "type": "object"
+    },
+    "Binding": {
+      "additionalProperties": false,
+      "properties": {
+        "syllable_index": {
+          "minimum": 0,
+          "title": "Syllable Index",
+          "type": "integer"
+        },
+        "slot_ids": {
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "title": "Slot Ids",
+          "type": "array"
+        },
+        "technique": {
+          "default": "normal",
+          "enum": [
+            "normal",
+            "melisma",
+            "compression",
+            "liaison",
+            "weak_form"
+          ],
+          "title": "Technique",
+          "type": "string"
+        }
+      },
+      "required": [
+        "syllable_index",
+        "slot_ids"
+      ],
+      "title": "Binding",
+      "type": "object"
+    },
+    "Candidate": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "family": {
+          "enum": [
+            "A",
+            "B",
+            "C"
+          ],
+          "title": "Family",
+          "type": "string"
+        },
+        "text": {
+          "minLength": 1,
+          "title": "Text",
+          "type": "string"
+        },
+        "parent_id": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Parent Id"
+        },
+        "strategies": {
+          "items": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D",
+              "E",
+              "F"
+            ],
+            "type": "string"
+          },
+          "title": "Strategies",
+          "type": "array"
+        },
+        "reason": {
+          "default": "initial candidate",
+          "title": "Reason",
+          "type": "string"
+        },
+        "origin": {
+          "default": "user",
+          "title": "Origin",
+          "type": "string"
+        },
+        "created_at": {
+          "title": "Created At",
+          "type": "string"
+        },
+        "pronunciation_overrides": {
+          "additionalProperties": {
+            "$ref": "#/$defs/Pronunciation"
+          },
+          "title": "Pronunciation Overrides",
+          "type": "object"
+        },
+        "alignment": {
+          "$ref": "#/$defs/Alignment"
+        }
+      },
+      "required": [
+        "family",
+        "text"
+      ],
+      "title": "Candidate",
+      "type": "object"
+    },
+    "Pronunciation": {
+      "additionalProperties": false,
+      "properties": {
+        "syllables": {
+          "items": {
+            "$ref": "#/$defs/Syllable"
+          },
+          "minItems": 1,
+          "title": "Syllables",
+          "type": "array"
+        },
+        "source": {
+          "enum": [
+            "dictionary",
+            "annotation",
+            "rule"
+          ],
+          "title": "Source",
+          "type": "string"
+        },
+        "detail": {
+          "minLength": 1,
+          "title": "Detail",
+          "type": "string"
+        }
+      },
+      "required": [
+        "syllables",
+        "source",
+        "detail"
+      ],
+      "title": "Pronunciation",
+      "type": "object"
+    },
+    "Syllable": {
+      "additionalProperties": false,
+      "properties": {
+        "nucleus": {
+          "title": "Nucleus",
+          "type": "string"
+        },
+        "phones": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Phones",
+          "type": "array"
+        },
+        "stress": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1,
+                2
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Stress"
+        },
+        "pinyin": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Pinyin"
+        },
+        "initial": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Initial"
+        },
+        "final": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Final"
+        },
+        "tone": {
+          "anyOf": [
+            {
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Tone"
+        }
+      },
+      "required": [
+        "nucleus"
+      ],
+      "title": "Syllable",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "request_id": {
+      "title": "Request Id",
+      "type": "string"
+    },
+    "provider": {
+      "minLength": 1,
+      "title": "Provider",
+      "type": "string"
+    },
+    "candidates": {
+      "items": {
+        "$ref": "#/$defs/Candidate"
+      },
+      "minItems": 3,
+      "title": "Candidates",
+      "type": "array"
+    },
+    "editorial_comparison": {
+      "minLength": 1,
+      "title": "Editorial Comparison",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "provider",
+    "candidates",
+    "editorial_comparison"
+  ],
+  "title": "SubstitutionResponse",
+  "type": "object"
+}

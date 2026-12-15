@@ -1,0 +1,392 @@
+{
+  "status": "awaiting_generation",
+  "request": {
+    "id": "4b937805948a4938a359174526061a1c",
+    "project_id": "sonicide-original-demo",
+    "expected_revision": 0,
+    "line_id": "embers-line1",
+    "parent_id": "embers-c",
+    "context_hash": "5139ee28fdfae559eab3bb222a4b4c45fe22838293a67a9d33f7b7e67997c668",
+    "snapshot_hash": "4646b98a7f8837502793e7e58ee76e2a6f58c86d5f5331637f929c1585031129",
+    "payload": {
+      "original": "原创示例，无日文原曲",
+      "meaning": "从燃烧后的余烬中重新生长；克制的希望，而非宣誓口号。",
+      "parent": {
+        "id": "embers-c",
+        "family": "C",
+        "text": "穿过余烬，we rise",
+        "parent_id": null,
+        "strategies": [],
+        "reason": "中文给出画面，英文句尾形成短 Hook；切换处待跟唱。",
+        "origin": "llm:codex; original illustrative lyrics",
+        "created_at": "2026-11-18T05:13:00.008859+00:00",
+        "pronunciation_overrides": {
+          "穿": {
+            "syllables": [
+              {
+                "nucleus": "chuan",
+                "phones": [],
+                "stress": null,
+                "pinyin": "chuan1",
+                "initial": null,
+                "final": null,
+                "tone": 1
+              }
+            ],
+            "source": "annotation",
+            "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+          },
+          "过": {
+            "syllables": [
+              {
+                "nucleus": "guo",
+                "phones": [],
+                "stress": null,
+                "pinyin": "guo4",
+                "initial": null,
+                "final": null,
+                "tone": 4
+              }
+            ],
+            "source": "annotation",
+            "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+          },
+          "余": {
+            "syllables": [
+              {
+                "nucleus": "yu",
+                "phones": [],
+                "stress": null,
+                "pinyin": "yu2",
+                "initial": null,
+                "final": null,
+                "tone": 2
+              }
+            ],
+            "source": "annotation",
+            "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+          },
+          "烬": {
+            "syllables": [
+              {
+                "nucleus": "jin",
+                "phones": [],
+                "stress": null,
+                "pinyin": "jin4",
+                "initial": null,
+                "final": null,
+                "tone": 4
+              }
+            ],
+            "source": "annotation",
+            "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+          },
+          "we": {
+            "syllables": [
+              {
+                "nucleus": "IY",
+                "phones": [
+                  "W",
+                  "IY1"
+                ],
+                "stress": 1,
+                "pinyin": null,
+                "initial": null,
+                "final": null,
+                "tone": null
+              }
+            ],
+            "source": "annotation",
+            "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+          },
+          "rise": {
+            "syllables": [
+              {
+                "nucleus": "AY",
+                "phones": [
+                  "R",
+                  "AY1",
+                  "Z"
+                ],
+                "stress": 1,
+                "pinyin": null,
+                "initial": null,
+                "final": null,
+                "tone": null
+              }
+            ],
+            "source": "annotation",
+            "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+          }
+        },
+        "alignment": {
+          "bindings": [],
+          "constraint_version": null,
+          "confirmed": false,
+          "note": ""
+        }
+      },
+      "constraints": {
+        "version": 1,
+        "target_slot_count": 6,
+        "slots": [],
+        "notes": [],
+        "source": "SYNTHETIC demonstration: six hypothetical vocal slots; no real melody",
+        "confirmed": false
+      },
+      "report": {
+        "candidate_id": "embers-c",
+        "text": "穿过余烬，we rise",
+        "family": "C",
+        "context_hash": "5139ee28fdfae559eab3bb222a4b4c45fe22838293a67a9d33f7b7e67997c668",
+        "analysis": {
+          "text": "穿过余烬，we rise",
+          "tokens": [
+            {
+              "text": "穿",
+              "start": 0,
+              "end": 1,
+              "language": "zh",
+              "variants": [
+                {
+                  "syllables": [
+                    {
+                      "nucleus": "chuan",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "chuan1",
+                      "initial": null,
+                      "final": null,
+                      "tone": 1
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                }
+              ],
+              "selected": 0
+            },
+            {
+              "text": "过",
+              "start": 1,
+              "end": 2,
+              "language": "zh",
+              "variants": [
+                {
+                  "syllables": [
+                    {
+                      "nucleus": "guo",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "guo4",
+                      "initial": null,
+                      "final": null,
+                      "tone": 4
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                }
+              ],
+              "selected": 0
+            },
+            {
+              "text": "余",
+              "start": 2,
+              "end": 3,
+              "language": "zh",
+              "variants": [
+                {
+                  "syllables": [
+                    {
+                      "nucleus": "yu",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "yu2",
+                      "initial": null,
+                      "final": null,
+                      "tone": 2
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                }
+              ],
+              "selected": 0
+            },
+            {
+              "text": "烬",
+              "start": 3,
+              "end": 4,
+              "language": "zh",
+              "variants": [
+                {
+                  "syllables": [
+                    {
+                      "nucleus": "jin",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "jin4",
+                      "initial": null,
+                      "final": null,
+                      "tone": 4
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                }
+              ],
+              "selected": 0
+            },
+            {
+              "text": "we",
+              "start": 5,
+              "end": 7,
+              "language": "en",
+              "variants": [
+                {
+                  "syllables": [
+                    {
+                      "nucleus": "IY",
+                      "phones": [
+                        "W",
+                        "IY1"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                }
+              ],
+              "selected": 0
+            },
+            {
+              "text": "rise",
+              "start": 8,
+              "end": 12,
+              "language": "en",
+              "variants": [
+                {
+                  "syllables": [
+                    {
+                      "nucleus": "AY",
+                      "phones": [
+                        "R",
+                        "AY1",
+                        "Z"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                }
+              ],
+              "selected": 0
+            }
+          ],
+          "count_options": [
+            6
+          ],
+          "complete": true,
+          "ambiguous": false,
+          "missing": []
+        },
+        "target_slots": 6,
+        "count_deltas": [
+          0
+        ],
+        "findings": [
+          {
+            "code": "slot_count",
+            "category": "deterministic",
+            "evidence_source": "rule",
+            "message": "Syllable counts [6]; slots 6; deltas [0]. Counts alone do not establish fit.",
+            "locations": [],
+            "rule_version": "1"
+          },
+          {
+            "code": "missing_alignment",
+            "category": "missing_information",
+            "evidence_source": "rule",
+            "message": "Explicit resolved syllable-to-slot mapping required for positional checks.",
+            "locations": [],
+            "rule_version": "1"
+          },
+          {
+            "code": "missing_strong_beats",
+            "category": "missing_information",
+            "evidence_source": "rule",
+            "message": "Musical beat strength unknown; stress check skipped.",
+            "locations": [],
+            "rule_version": "1"
+          },
+          {
+            "code": "missing_pitch_contour",
+            "category": "missing_information",
+            "evidence_source": "rule",
+            "message": "Within-slot melodic contours unknown; tone check skipped.",
+            "locations": [],
+            "rule_version": "1"
+          },
+          {
+            "code": "language_switch",
+            "category": "heuristic",
+            "evidence_source": "rule",
+            "message": "Check mouth/vowel transition at '烬' → 'we'.",
+            "locations": [
+              3,
+              4
+            ],
+            "rule_version": "1"
+          },
+          {
+            "code": "density",
+            "category": "deterministic",
+            "evidence_source": "rule",
+            "message": "Whole-line density [3.0] syllables/s; this is not a difficulty score.",
+            "locations": [],
+            "rule_version": "1"
+          },
+          {
+            "code": "breath_check",
+            "category": "heuristic",
+            "evidence_source": "rule",
+            "message": "No confirmed breathing gap supplied; singer must check phrase length and dance movement. Punctuation is not a rest.",
+            "locations": [],
+            "rule_version": "1"
+          }
+        ],
+        "review_status": "awaiting_singing",
+        "substitution_suggested": true
+      },
+      "neighbors_read_only": [],
+      "instruction": "探索不同语言的句尾表达；所有旋律标注是合成假设，没有实际跟唱。",
+      "strategies": {
+        "A": "same-language semantic substitution",
+        "B": "English to Chinese",
+        "C": "Chinese to English",
+        "D": "within-line code switching",
+        "E": "phoneme/vowel matching",
+        "F": "prosodic restructuring"
+      },
+      "requirements": [
+        "Create at least three candidates with different primary strategies.",
+        "Preserve core emotion; compare semantic and literary tradeoffs in prose.",
+        "Modify only this line. Neighbors are read-only.",
+        "Do not fabricate melody, pronunciations or singing approval.",
+        "family A/B/C describes language direction; strategies A-F describe replacement method."
+      ]
+    },
+    "template_version": "1"
+  }
+}

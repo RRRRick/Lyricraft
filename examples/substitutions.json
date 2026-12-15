@@ -1,0 +1,358 @@
+{
+  "request_id": "4b937805948a4938a359174526061a1c",
+  "provider": "codex-session-original-demo",
+  "candidates": [
+    {
+      "id": "embers-rb",
+      "family": "B",
+      "text": "灰烬托起微光",
+      "parent_id": "embers-c",
+      "strategies": [
+        "B"
+      ],
+      "reason": "将英文 we rise 转为微光被托起的意象；从主体宣告转向画面，需人工选择语义取舍。",
+      "origin": "user",
+      "created_at": "2026-11-18T05:14:03.140846+00:00",
+      "pronunciation_overrides": {
+        "灰": {
+          "syllables": [
+            {
+              "nucleus": "hui",
+              "phones": [],
+              "stress": null,
+              "pinyin": "hui1",
+              "initial": null,
+              "final": null,
+              "tone": 1
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "烬": {
+          "syllables": [
+            {
+              "nucleus": "jin",
+              "phones": [],
+              "stress": null,
+              "pinyin": "jin4",
+              "initial": null,
+              "final": null,
+              "tone": 4
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "托": {
+          "syllables": [
+            {
+              "nucleus": "tuo",
+              "phones": [],
+              "stress": null,
+              "pinyin": "tuo1",
+              "initial": null,
+              "final": null,
+              "tone": 1
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "起": {
+          "syllables": [
+            {
+              "nucleus": "qi",
+              "phones": [],
+              "stress": null,
+              "pinyin": "qi3",
+              "initial": null,
+              "final": null,
+              "tone": 3
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "微": {
+          "syllables": [
+            {
+              "nucleus": "wei",
+              "phones": [],
+              "stress": null,
+              "pinyin": "wei1",
+              "initial": null,
+              "final": null,
+              "tone": 1
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "光": {
+          "syllables": [
+            {
+              "nucleus": "guang",
+              "phones": [],
+              "stress": null,
+              "pinyin": "guang1",
+              "initial": null,
+              "final": null,
+              "tone": 1
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        }
+      },
+      "alignment": {
+        "bindings": [],
+        "constraint_version": null,
+        "confirmed": false,
+        "note": ""
+      }
+    },
+    {
+      "id": "embers-rd",
+      "family": "C",
+      "text": "余烬生光，we rise",
+      "parent_id": "embers-c",
+      "strategies": [
+        "D"
+      ],
+      "reason": "把切换前的中文组织为完整意象短语，比较“光→we”衔接；不预判比原句更好唱。",
+      "origin": "user",
+      "created_at": "2026-11-18T05:14:03.141426+00:00",
+      "pronunciation_overrides": {
+        "烬": {
+          "syllables": [
+            {
+              "nucleus": "jin",
+              "phones": [],
+              "stress": null,
+              "pinyin": "jin4",
+              "initial": null,
+              "final": null,
+              "tone": 4
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "光": {
+          "syllables": [
+            {
+              "nucleus": "guang",
+              "phones": [],
+              "stress": null,
+              "pinyin": "guang1",
+              "initial": null,
+              "final": null,
+              "tone": 1
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "余": {
+          "syllables": [
+            {
+              "nucleus": "yu",
+              "phones": [],
+              "stress": null,
+              "pinyin": "yu2",
+              "initial": null,
+              "final": null,
+              "tone": 2
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "生": {
+          "syllables": [
+            {
+              "nucleus": "sheng",
+              "phones": [],
+              "stress": null,
+              "pinyin": "sheng1",
+              "initial": null,
+              "final": null,
+              "tone": 1
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+        },
+        "we": {
+          "syllables": [
+            {
+              "nucleus": "IY",
+              "phones": [
+                "W",
+                "IY1"
+              ],
+              "stress": 1,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+        },
+        "rise": {
+          "syllables": [
+            {
+              "nucleus": "AY",
+              "phones": [
+                "R",
+                "AY1",
+                "Z"
+              ],
+              "stress": 1,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+        }
+      },
+      "alignment": {
+        "bindings": [],
+        "constraint_version": null,
+        "confirmed": false,
+        "note": ""
+      }
+    },
+    {
+      "id": "embers-rf",
+      "family": "A",
+      "text": "We rise beyond the ash",
+      "parent_id": "embers-c",
+      "strategies": [
+        "F"
+      ],
+      "reason": "重构为英文主句，句尾由 rise 改为 ash；末尾擦音与元音延展都需跟唱。",
+      "origin": "user",
+      "created_at": "2026-11-18T05:14:03.141531+00:00",
+      "pronunciation_overrides": {
+        "we": {
+          "syllables": [
+            {
+              "nucleus": "IY",
+              "phones": [
+                "W",
+                "IY1"
+              ],
+              "stress": 1,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+        },
+        "rise": {
+          "syllables": [
+            {
+              "nucleus": "AY",
+              "phones": [
+                "R",
+                "AY1",
+                "Z"
+              ],
+              "stress": 1,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+        },
+        "beyond": {
+          "syllables": [
+            {
+              "nucleus": "IH",
+              "phones": [
+                "B",
+                "IH0"
+              ],
+              "stress": 0,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            },
+            {
+              "nucleus": "AA",
+              "phones": [
+                "AA1",
+                "N",
+                "D"
+              ],
+              "stress": 1,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+        },
+        "the": {
+          "syllables": [
+            {
+              "nucleus": "AH",
+              "phones": [
+                "DH",
+                "AH0"
+              ],
+              "stress": 0,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+        },
+        "ash": {
+          "syllables": [
+            {
+              "nucleus": "AE",
+              "phones": [
+                "AE1",
+                "SH"
+              ],
+              "stress": 1,
+              "pinyin": null,
+              "initial": null,
+              "final": null,
+              "tone": null
+            }
+          ],
+          "source": "annotation",
+          "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+        }
+      },
+      "alignment": {
+        "bindings": [],
+        "constraint_version": null,
+        "confirmed": false,
+        "note": ""
+      }
+    }
+  ],
+  "editorial_comparison": "B 用“托起微光”保留重生情绪，叙事主体由“我们”转为意象；D 保留 we rise 的集体性并重组中文切换前短语；F 将句尾移到 ash，意象直接但少了中文凝练感。按所提议读音三句均为六音节，不能据此判定旋律适配。无强拍、音高及实际换气标注，全部待跟唱，不指定最终版。"
+}

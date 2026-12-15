@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SONICIDE_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+SONICIDE_PYTHON="${SONICIDE_PYTHON:-$HOME/.pyenv/versions/lyrics-fitting/bin/python3}"
+export PYTHONPATH="$SONICIDE_ROOT/src:$SONICIDE_ROOT/.venv/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"
+exec "$SONICIDE_PYTHON" -m sonicide_lyrics_fitting "$@"

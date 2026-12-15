@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "id": "sonicide-original-demo",
+  "title": "余烬 / Embers — 原创演示",
+  "revision": 0,
+  "sections": [
+    {
+      "id": "demo-verse",
+      "name": "原创片段",
+      "mood": "克制而逐渐抬升；全部旋律参数为演示假设。",
+      "lines": [
+        {
+          "id": "embers-line1",
+          "original": "原创示例，无日文原曲",
+          "meaning": "从燃烧后的余烬中重新生长；克制的希望，而非宣誓口号。",
+          "start": 0.0,
+          "end": 2.0,
+          "constraints": {
+            "version": 1,
+            "target_slot_count": 6,
+            "slots": [],
+            "notes": [],
+            "source": "SYNTHETIC demonstration: six hypothetical vocal slots; no real melody",
+            "confirmed": false
+          },
+          "constraint_history": [],
+          "candidates": [
+            {
+              "id": "embers-a",
+              "family": "A",
+              "text": "Through the ashes, we rise",
+              "parent_id": null,
+              "strategies": [],
+              "reason": "英文短句保留余烬与向上生长的意象。",
+              "origin": "llm:codex; original illustrative lyrics",
+              "created_at": "2026-11-18T05:13:00.008654+00:00",
+              "pronunciation_overrides": {
+                "through": {
+                  "syllables": [
+                    {
+                      "nucleus": "UW",
+                      "phones": [
+                        "TH",
+                        "R",
+                        "UW1"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                },
+                "the": {
+                  "syllables": [
+                    {
+                      "nucleus": "AH",
+                      "phones": [
+                        "DH",
+                        "AH0"
+                      ],
+                      "stress": 0,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                },
+                "ashes": {
+                  "syllables": [
+                    {
+                      "nucleus": "AE",
+                      "phones": [
+                        "AE1"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    },
+                    {
+                      "nucleus": "IH",
+                      "phones": [
+                        "SH",
+                        "IH0",
+                        "Z"
+                      ],
+                      "stress": 0,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                },
+                "we": {
+                  "syllables": [
+                    {
+                      "nucleus": "IY",
+                      "phones": [
+                        "W",
+                        "IY1"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                },
+                "rise": {
+                  "syllables": [
+                    {
+                      "nucleus": "AY",
+                      "phones": [
+                        "R",
+                        "AY1",
+                        "Z"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                }
+              },
+              "alignment": {
+                "bindings": [],
+                "constraint_version": null,
+                "confirmed": false,
+                "note": ""
+              }
+            },
+            {
+              "id": "embers-b",
+              "family": "B",
+              "text": "余烬中生微光",
+              "parent_id": null,
+              "strategies": [],
+              "reason": "以微光表达克制的希望。",
+              "origin": "llm:codex; original illustrative lyrics",
+              "created_at": "2026-11-18T05:13:00.008760+00:00",
+              "pronunciation_overrides": {
+                "余": {
+                  "syllables": [
+                    {
+                      "nucleus": "yu",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "yu2",
+                      "initial": null,
+                      "final": null,
+                      "tone": 2
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "烬": {
+                  "syllables": [
+                    {
+                      "nucleus": "jin",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "jin4",
+                      "initial": null,
+                      "final": null,
+                      "tone": 4
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "中": {
+                  "syllables": [
+                    {
+                      "nucleus": "zhong",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "zhong1",
+                      "initial": null,
+                      "final": null,
+                      "tone": 1
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "生": {
+                  "syllables": [
+                    {
+                      "nucleus": "sheng",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "sheng1",
+                      "initial": null,
+                      "final": null,
+                      "tone": 1
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "微": {
+                  "syllables": [
+                    {
+                      "nucleus": "wei",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "wei1",
+                      "initial": null,
+                      "final": null,
+                      "tone": 1
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "光": {
+                  "syllables": [
+                    {
+                      "nucleus": "guang",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "guang1",
+                      "initial": null,
+                      "final": null,
+                      "tone": 1
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                }
+              },
+              "alignment": {
+                "bindings": [],
+                "constraint_version": null,
+                "confirmed": false,
+                "note": ""
+              }
+            },
+            {
+              "id": "embers-c",
+              "family": "C",
+              "text": "穿过余烬，we rise",
+              "parent_id": null,
+              "strategies": [],
+              "reason": "中文给出画面，英文句尾形成短 Hook；切换处待跟唱。",
+              "origin": "llm:codex; original illustrative lyrics",
+              "created_at": "2026-11-18T05:13:00.008859+00:00",
+              "pronunciation_overrides": {
+                "穿": {
+                  "syllables": [
+                    {
+                      "nucleus": "chuan",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "chuan1",
+                      "initial": null,
+                      "final": null,
+                      "tone": 1
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "过": {
+                  "syllables": [
+                    {
+                      "nucleus": "guo",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "guo4",
+                      "initial": null,
+                      "final": null,
+                      "tone": 4
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "余": {
+                  "syllables": [
+                    {
+                      "nucleus": "yu",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "yu2",
+                      "initial": null,
+                      "final": null,
+                      "tone": 2
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "烬": {
+                  "syllables": [
+                    {
+                      "nucleus": "jin",
+                      "phones": [],
+                      "stress": null,
+                      "pinyin": "jin4",
+                      "initial": null,
+                      "final": null,
+                      "tone": 4
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; confirm with singer; initial/final not annotated; nucleus retains pinyin spelling"
+                },
+                "we": {
+                  "syllables": [
+                    {
+                      "nucleus": "IY",
+                      "phones": [
+                        "W",
+                        "IY1"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                },
+                "rise": {
+                  "syllables": [
+                    {
+                      "nucleus": "AY",
+                      "phones": [
+                        "R",
+                        "AY1",
+                        "Z"
+                      ],
+                      "stress": 1,
+                      "pinyin": null,
+                      "initial": null,
+                      "final": null,
+                      "tone": null
+                    }
+                  ],
+                  "source": "annotation",
+                  "detail": "Codex-authored proposed pronunciation; not a dictionary lookup"
+                }
+              },
+              "alignment": {
+                "bindings": [],
+                "constraint_version": null,
+                "confirmed": false,
+                "note": ""
+              }
+            }
+          ],
+          "final_candidate_id": null
+        }
+      ]
+    }
+  ],
+  "feedback": [],
+  "events": [],
+  "sources": [],
+  "audio_assets": []
+}
