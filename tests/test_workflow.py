@@ -4,16 +4,16 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from sonicide_lyrics_fitting.cli import main
-from sonicide_lyrics_fitting.fitting import analyze_candidate, evaluate_substitutions
-from sonicide_lyrics_fitting.formats import export_csv, export_markdown, import_csv, merge_snapshot, parse_markdown
-from sonicide_lyrics_fitting.models import (Alignment, Binding, Candidate, Constraints, Feedback, LyricLine,
+from lyricraft.cli import main
+from lyricraft.fitting import analyze_candidate, evaluate_substitutions
+from lyricraft.formats import export_csv, export_markdown, import_csv, merge_snapshot, parse_markdown
+from lyricraft.models import (Alignment, Binding, Candidate, Constraints, Feedback, LyricLine,
                                            Project, Section, VocalSlot, context_hash, get_line, review_status)
-from sonicide_lyrics_fitting.phonetic_substitution import (SubstitutionResponse, create_request,
+from lyricraft.phonetic_substitution import (SubstitutionResponse, create_request,
                                                         generate_substitutions, ingest_response)
-from sonicide_lyrics_fitting.phonetics import extract_phonetic_features, from_arpabet, from_pinyin, tokenize
-from sonicide_lyrics_fitting.storage import load_project, save_project
-from sonicide_lyrics_fitting.workflow import add_candidates, finalize, record_singing_feedback, reopen, update_constraints
+from lyricraft.phonetics import extract_phonetic_features, from_arpabet, from_pinyin, tokenize
+from lyricraft.storage import load_project, save_project
+from lyricraft.workflow import add_candidates, finalize, record_singing_feedback, reopen, update_constraints
 
 
 @pytest.fixture
@@ -67,7 +67,7 @@ def test_annotated_analysis_and_no_fit_claim(project):
 def test_unknown_pronunciation_never_exact(monkeypatch):
     def unavailable():
         raise ImportError("not installed")
-    monkeypatch.setattr("sonicide_lyrics_fitting.phonetics.english_dictionary", unavailable)
+    monkeypatch.setattr("lyricraft.phonetics.english_dictionary", unavailable)
     result = extract_phonetic_features("Zzxq9")
     assert result.count_options is None
     assert not result.complete
@@ -76,7 +76,7 @@ def test_unknown_pronunciation_never_exact(monkeypatch):
 
 
 def test_multiple_readings_not_selected_by_slot(monkeypatch):
-    monkeypatch.setattr("sonicide_lyrics_fitting.phonetics.english_dictionary", lambda: (
+    monkeypatch.setattr("lyricraft.phonetics.english_dictionary", lambda: (
         {"fire": [["F", "AY1", "R"], ["F", "AY1", "ER0"]]}, "test dictionary"))
     result = extract_phonetic_features("fire")
     assert result.count_options == [1, 2]
@@ -84,7 +84,7 @@ def test_multiple_readings_not_selected_by_slot(monkeypatch):
 
 
 def test_offset_override_selects_only_occurrence(monkeypatch):
-    monkeypatch.setattr("sonicide_lyrics_fitting.phonetics.english_dictionary", lambda: ({"go": [["G", "OW1"]]}, "test"))
+    monkeypatch.setattr("lyricraft.phonetics.english_dictionary", lambda: ({"go": [["G", "OW1"]]}, "test"))
     result = extract_phonetic_features("go go", {"@0:2": from_arpabet(["G", "OW0"], "annotation", "weak first go")})
     assert result.tokens[0].variants[0].source == "annotation"
     assert result.tokens[1].variants[0].source == "dictionary"
@@ -193,7 +193,7 @@ def test_storage_revision_and_atomic_failure(project, tmp_path, monkeypatch):
     previous = path.read_bytes()
     def fail(*args):
         raise OSError("simulated failed replacement")
-    monkeypatch.setattr("sonicide_lyrics_fitting.storage.os.replace", fail)
+    monkeypatch.setattr("lyricraft.storage.os.replace", fail)
     with pytest.raises(OSError):
         save_project(path, saved, 1)
     assert path.read_bytes() == previous
@@ -226,6 +226,8 @@ def test_strategy_validation_and_foreign_parent(project):
 def test_markdown_roundtrip_and_protected_import(project):
     project.all_lines()[0].original = '含竖线|换行\n和```json\n标记'
     assert parse_markdown(export_markdown(project)) == project
+    legacy = export_markdown(project).replace("<!-- lyricraft-project-v1 -->", "<!-- legacy-project-v1 -->")
+    assert parse_markdown(legacy) == project
     approved = approve(project)
     incoming = Project.model_validate(approved.model_dump())
     incoming.all_lines()[0].candidates[0].text = "unauthorized change"
@@ -272,7 +274,7 @@ def test_cli_complete_flow_and_rejection(project, tmp_path, capsys):
     assert main(["finalize", *base, "--line", "l1", "--candidate", "c1"]) == 2
     request_path = tmp_path / "request.json"
     assert main(["substitute", "request", *base, "--line", "l1", "--candidate", "c1", "--output", str(request_path)]) == 0
-    from sonicide_lyrics_fitting.phonetic_substitution import SubstitutionRequest
+    from lyricraft.phonetic_substitution import SubstitutionRequest
     request = SubstitutionRequest.model_validate_json(json.dumps(json.loads(request_path.read_text())["request"]))
     response = tmp_path / "response.json"
     response.write_text(responses(request).model_dump_json())
@@ -338,7 +340,7 @@ def test_invalid_csv_rolls_back_whole_import(project):
 
 
 def test_feedback_events_must_match_records(project):
-    from sonicide_lyrics_fitting.models import ReviewEvent
+    from lyricraft.models import ReviewEvent
     project.events.append(ReviewEvent(kind="feedback", line_id="l1", candidate_id="c1", reason="missing record"))
     with pytest.raises(ValueError, match="matching feedback"):
         Project.model_validate(project.model_dump())
@@ -372,7 +374,7 @@ def test_old_mappings_keep_constraint_snapshot(project, tmp_path):
 
 
 def test_committed_example_handoff_replays():
-    from sonicide_lyrics_fitting.phonetic_substitution import SubstitutionRequest
+    from lyricraft.phonetic_substitution import SubstitutionRequest
     root = Path(__file__).resolve().parents[1] / "examples"
     project = load_project(root / "original.json")
     request = SubstitutionRequest.model_validate(json.loads((root / "demo-request.json").read_text())["request"])

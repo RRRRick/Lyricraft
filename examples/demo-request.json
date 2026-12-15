@@ -2,12 +2,12 @@
   "status": "awaiting_generation",
   "request": {
     "id": "4b937805948a4938a359174526061a1c",
-    "project_id": "sonicide-original-demo",
+    "project_id": "lyricraft-original-demo",
     "expected_revision": 0,
     "line_id": "embers-line1",
     "parent_id": "embers-c",
     "context_hash": "5139ee28fdfae559eab3bb222a4b4c45fe22838293a67a9d33f7b7e67997c668",
-    "snapshot_hash": "4646b98a7f8837502793e7e58ee76e2a6f58c86d5f5331637f929c1585031129",
+    "snapshot_hash": "537e86220270fc81e48afb704f5d4e777a436a5c72dcdc2eef048e48629917d8",
     "payload": {
       "original": "原创示例，无日文原曲",
       "meaning": "从燃烧后的余烬中重新生长；克制的希望，而非宣誓口号。",

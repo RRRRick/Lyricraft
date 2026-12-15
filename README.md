@@ -1,151 +1,116 @@
-# SØNICIDE — Bilingual Lyrics Fitting
+# Lyricraft
 
-逐段进行中英歌词再创作，由 Codex Skill 负责创作与局部替换，Python CLI 负责发音检查、版本保存、人工跟唱记录和导出。
+Lyricraft 是一个本地中英双语填词工具。你可以围绕同一段旋律比较多版歌词，检查发音和节奏，按反馈逐句修改，并保留每次创作和审核记录。
 
-采用 **Skill + 本地 CLI**：创作需要与人反复讨论，本地文件便于保存；核心逻辑可独立调用，未来再封装 HTTP 服务。当前不需要常驻进程、独立模型 API Key 或数据库。
+[听合成示例](#听同一段旋律的两版填词) · [快速开始](#快速开始) · [本地配置](#本地配置) · [创作流程](#创作流程) · [开发与测试](#开发与测试)
 
-## 当前功能
+## 听同一段旋律的两版填词
 
-- 中文、英文、混合文本的带偏移切分；cmudict/pypinyin 适配器与人工读音覆盖。
-- 音节可能值、槽位差异、显式映射、重音/声调/长音/辅音/语言切换/密度/气息检查。
-- A/B/C 比较；A–F 替换请求、Codex 文件交接、三个不同策略候选的响应校验。
-- 待跟唱/待修改/已通过；最终版选择；授权重开；候选、反馈、音乐约束历史保留。
-- JSON 权威存档、revision 冲突保护、文件锁和原子替换；Markdown/CSV 交换。
-- 分享链接与音频来源的数据结构。Spotify 解析、音频导入及分析尚未实现，属于第二阶段。
+| 版本 | 歌词 | AI 合成试听 |
+| --- | --- | --- |
+| A | We still hear the rain fall | [播放或下载 a.wav](examples/preview/qixuan/a.wav) |
+| B | We still see the stars glow | [播放或下载 b.wav](examples/preview/qixuan/b.wav) |
 
-规则结果、启发式风险、缺失信息和人工确认分列。没有真实旋律或跟唱时，不宣称适配成功。
+两版由绮萱 Qixuan v2.7.0 和 DiffSinger 合成。五秒旋律有七个音符、六个发声槽位。第三个词后停顿 250 毫秒，最后一个词唱两个音。可以重点听 **hear / see** 的起音和 **fall / glow** 的延音。
 
-## 安装与运行
+直接试听无需安装模型。当前合成入口使用[手工标注的英文乐谱和读音](examples/preview/en_pair.json)，新词需要提供音素和时长。[声库安装、渲染命令与测试报告](docs/preview/README.md)单独维护。
 
-要求 Linux/POSIX、Python 3.12 和 uv。使用指定解释器：
+## 快速开始
 
-```bash
-UV_CACHE_DIR="$PWD/.cache/uv" uv sync --python "$HOME/.pyenv/versions/lyrics-fitting/bin/python3"
-./scripts/sonicide doctor
-./scripts/sonicide --help
-```
+在 Linux 或兼容的 POSIX 环境下使用 Bash、Python 3.12 和 uv。以下命令从仓库根目录执行。歌词分析可以独立运行，无需下载声库或启动服务。
 
-`uv sync` 将生成 `uv.lock` 并安装项目。正常安装后也可运行 `uv run sonicide`。仓库的 `scripts/sonicide` 直接调用指定 Python，同时加载仓库 `.venv` 的依赖；如需其他解释器，用 `SONICIDE_PYTHON` 显式指定。
-
-**本次环境情况：**终端 DNS 解析失败，无法下载 uv、cmudict、pypinyin；因此没有生成未经解析的 `uv.lock`。已从本机缓存安装 Pydantic 2.11.4、pydantic-core 2.33.2、pytest 8.3.4 及测试依赖到项目 `.venv`，可直接运行 `./scripts/sonicide`。缺词典时输出缺失信息，不做伪词典回退；原创示例用明确注明来源的建议读音覆盖，所以在当前环境也可运行。恢复网络后执行上述安装命令，再运行全部测试，真实词典接口测试不应继续跳过。
-
-## 开始填词
-
-让 Codex 阅读并使用项目 Skill：
-
-```text
-使用 skills/sonicide-lyrics-fitting/SKILL.md，逐段处理我的歌曲；先确认已知旋律约束。
-```
-
-Skill 随仓库提供，可按上述路径显式调用。长期规范见 [AGENTS.md](AGENTS.md)，命令与响应格式见 [工作流参考](skills/sonicide-lyrics-fitting/references/workflow.md)。
+### 1. 安装并检查环境
 
 ```bash
-./scripts/sonicide init song.json --title '歌曲名称'
-./scripts/sonicide line-add --project song.json --section verse1 --id line1 --original '用户提供的原文' --meaning '情绪与叙事作用'
-./scripts/sonicide candidate-add --project song.json --line line1 --input candidate.json
-./scripts/sonicide analyze --project song.json --line line1
-./scripts/sonicide compare --project song.json --section verse1
+uv sync --python 3.12
+./scripts/lyricraft doctor
+./scripts/lyricraft --help
 ```
 
-Candidate 的最小 JSON：
-
-```json
-{"id":"line1-c","family":"C","text":"穿过余烬，we rise","origin":"llm:codex","reason":"中文画面与英文句尾"}
-```
-
-音乐约束通过 `line-add --constraints constraints.json` 或 `constraints-set --input constraints.json` 录入。新约束必须增加 version；原约束保存到历史，旧映射不用于新版本位置检查，旧通过不会成为当前通过。改文本、读音或映射须新增 Candidate，设置 parent_id，不改旧候选。
-
-## 跨语言替换
+### 2. 比较一行歌词
 
 ```bash
-./scripts/sonicide substitute request --project song.json --line line1 --candidate line1-c --instruction '最后一个音不好拖' --output request.json
-./scripts/sonicide schema --kind response --output response.schema.json
+./scripts/lyricraft compare --project examples/original.json --line embers-line1
 ```
 
-CLI 返回 `awaiting_generation`。由 Codex/Skill 读取请求后创作至少三个不同策略的候选，写入 response.json：
+[原创示例](examples/original.json)给同一句话安排了三种写法。按示例标注，三版都是六个音节。实际选词还要看重音、连读和长音落在哪些音符上。
+
+| 方向 | 候选歌词 |
+| --- | --- |
+| 英文 | Through the ashes, we rise |
+| 中文 | 余烬中生微光 |
+| 中英混合 | 穿过余烬，we rise |
+
+### 3. 回放一次改词并导出报告
+
+以下命令将示例导入临时目录，读入已有的改词响应，不会修改原始示例。打开最后打印的 Markdown 路径即可查看新旧候选、读音和待确认项。
 
 ```bash
-./scripts/sonicide substitute ingest response.json --request request.json --project song.json
+demo=$(mktemp -d)
+./scripts/lyricraft import examples/original.json --format json --project "$demo/song.json"
+./scripts/lyricraft substitute ingest examples/substitutions.json \
+  --request examples/demo-request.json --project "$demo/song.json"
+./scripts/lyricraft export --project "$demo/song.json" --format markdown --output "$demo/report.md"
+echo "$demo/report.md"
 ```
 
-Python 不在后台调用模型，也不自动生成固定歌词。请求绑定整个项目快照与 revision；任何项目修改后均需重新生成请求。响应需提供语义与文学取舍说明，保存为 LLM 来源，自动指标单独计算。
+## 本地配置
 
-## 跟唱与最终版本
-
-只有用户实际反馈后才记录通过：
+默认使用仓库的 `.venv/bin/python`。已有独立的 Python 3.12 解释器时，首次配置可复制模板，再编辑根目录的 `.env`。
 
 ```bash
-./scripts/sonicide feedback --project song.json --candidate line1-c --status needs_revision --note '用户反馈：句尾太挤' --tag density
-./scripts/sonicide feedback --project song.json --candidate line1-c --status approved --note '用户明确确认跟唱通过'
-./scripts/sonicide finalize --project song.json --line line1 --candidate line1-c
-./scripts/sonicide export --project song.json --format markdown --output song-report.md
+cp -n .env.example .env
 ```
 
-用户明确要求修改已通过句子时，先 `reopen --line line1 --candidate line1-c --reason '用户要求及修改范围'`。工具保护状态和版本；是否得到用户授权由创作交互环节确认，不能把自动检测或测试模拟结果写成真实跟唱反馈。
+```dotenv
+LYRICRAFT_PYTHON=/absolute/path/to/python3
+```
 
-## 导入导出
+- 解释器选择顺序为当前进程的 `LYRICRAFT_PYTHON`、根目录 `.env`、项目 `.venv/bin/python`。
+- 支持绝对路径、以 `~/` 开头的路径和相对仓库根目录的路径。每行写一个 `键=值`，不执行 Shell 表达式。
+- `./scripts/lyricraft` 与 `./scripts/python` 共用这项配置，并加载项目 `.venv` 中的依赖。直接运行 `uv` 或其他 Python 命令时由各自的环境设置决定解释器。
+- 用 `./scripts/lyricraft doctor` 核对实际路径和依赖。Git 忽略 `.env`，只共享 [配置模板](.env.example)。
 
-- JSON：完整存档，Schema 见 [schemas/project.schema.json](schemas/project.schema.json)。
-- Markdown：可读报告及末尾标记 JSON。导入解析 JSON 块，编辑展示表格本身不会更新项目。只接受项目模板，不解析任意 Markdown。
-- CSV：`--table lines|candidates|feedback`，用导出文件获得准确表头。按 ID 追加，重复 ID 报错，不自动覆盖；CSV 不承诺完整项目无损往返。
-- 已有项目的 JSON/Markdown 导入只允许追加候选。更改约束、审核和最终版须使用相应命令。导入失败不保存部分结果。
+## 创作流程
+
+| 步骤 | 操作 | 结果 |
+| --- | --- | --- |
+| 建档 | `init`、`line-add` | 记录段落、原文、含义和已知旋律约束 |
+| 写入与比较 | `candidate-add`、`analyze`、`compare` | 查看音节、发声槽位、重音、声调和换气风险 |
+| 局部改词 | `substitute request`、`substitute ingest` | 生成请求，校验并追加创作者或 Codex 提供的候选 |
+| 跟唱与定稿 | `feedback`、`finalize`、`reopen` | 根据真人反馈记录状态，保留历史 |
+| 交付 | `export`、`import` | 导出可读报告或交换候选数据 |
+
+从自己的第一句开始，可以先记录创作意图，稍后补充音符和槽位。
 
 ```bash
-./scripts/sonicide export --project song.json --format csv --table candidates --output candidates.csv
-./scripts/sonicide import candidates.csv --format csv --table candidates --project song.json
+./scripts/lyricraft init song.json --title '歌曲名称'
+./scripts/lyricraft line-add --project song.json --section verse1 --id line1 \
+  --original '原文' --meaning '这一句想表达的情绪和画面'
 ```
 
-直接重导出同一候选表会因重复 ID 被拒绝。批量增加时，只保留新候选行。
+使用 Codex 时，可指定 [lyricraft-lyrics-fitting Skill](skills/lyricraft-lyrics-fitting/SKILL.md) 逐段创作。CLI 负责计算、校验和存档。候选 JSON、改词请求和审核命令见[完整工作流](skills/lyricraft-lyrics-fitting/references/workflow.md)。
 
-## 原创示例
+### 存档与审核
 
-[original.json](examples/original.json) 提供初稿 A/B/C；[demo-session.json](examples/demo-session.json) 保存本次 Codex 创作并导入三种策略替换后的项目；[analysis.md](examples/analysis.md) 是可读分析结果。
+- **JSON** 保存完整项目和版本历史，结构见 [Project Schema](schemas/project.schema.json)。修改歌词或唱法时新增候选，更新旋律约束时递增版本。
+- **Markdown** 包含可读报告和末尾的项目快照。导入读取快照，单独修改展示表格不会更新存档。
+- **CSV** 用于按表交换数据。向已有项目追加候选时只保留新行，重复 ID 会被拒绝。
+- **人工确认** 由真人跟唱反馈决定。虚拟歌手试听、词典读音和规则检查都不会自动写入通过状态。已通过的句子需明确授权后重开。
 
-| 方向 | 原创歌词 | 按建议读音计数 |
-|---|---|---|
-| A | Through the ashes, we rise | 6 |
-| B | 余烬中生微光 | 6 |
-| C | 穿过余烬，we rise | 6 |
-
-假设目标六槽位、时长两秒，仅用于演示计算。没有真实旋律、强拍、音高或跟唱结果，不能证明适配。所有示例候选均为待跟唱，音素/拼音是 Codex 提议的 annotation，不是当前环境的真实词典查询。
-
-在全新临时目录回放这次文件交接，不联网调用模型：
+## 开发与测试
 
 ```bash
-SONICIDE_DEMO="$(mktemp -d)"
-./scripts/sonicide import examples/original.json --format json --project "$SONICIDE_DEMO/song.json"
-./scripts/sonicide substitute ingest examples/substitutions.json --request examples/demo-request.json --project "$SONICIDE_DEMO/song.json"
-./scripts/sonicide compare --project "$SONICIDE_DEMO/song.json" --line embers-line1
-./scripts/sonicide export --project "$SONICIDE_DEMO/song.json" --format markdown --output "$SONICIDE_DEMO/report.md"
+./scripts/python -m pytest -rs
 ```
 
-这些候选由本次 Codex 创作，文件回放用于演示；处理真实歌曲时必须读取新请求后重新创作。
+离线环境可以复用已安装的项目依赖，或在 uv 缓存完整时使用 `uv sync --offline --python 3.12`。缺少词典时，分析会标记缺失信息。SOFA 对齐测试使用独立环境，准备方法见[原唱对齐方案](docs/AUDIO_ALIGNMENT.md)。
 
-## 测试与实现状态
-
-本地音频支持实验 SOFA CPU 后端，源码位于 `vendor/SOFA/`。后端在独立的 Python 3.10 环境中以 torch 2.3.1 验证过，主项目使用 Python 3.12。运行示例需要自行准备后端环境、兼容的 checkpoint、音频和发音分组 JSON。下面的文件名用来表示这些输入，请换成实际路径。
-
-```bash
-.sofa-venv/bin/python scripts/sofa_align.py \
-  --audio clip.wav --checkpoint model.ckpt \
-  --input pronunciation.json \
-  --output alignment-review.json
-```
-
-如果音频从整曲中裁剪，添加 `--offset` 并传入裁剪起点的秒数。输出 JSON 与同名 TextGrid，默认保留原始预测。省略 `--input` 时，JSON 仅包含无约束 CTC 诊断。音素边界须经人工复核才能用于填词。
-
-可用 `--anchors time-anchors.json` 提供人工时间锚点。每个锚点约束发音序列中的具体位置，输出保留人工来源与实验容差。独立评估识别效果时应使用无锚点的结果。对齐流程与 DSP 对照方法见 [原唱对齐方案](docs/AUDIO_ALIGNMENT.md)。
-
-SOFA 解码器的可选 CPU 集成测试在后端环境运行（当前系统 pytest 较旧，需关闭断言重写）：
-
-```bash
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .sofa-venv/bin/python -m pytest --assert=plain -q tests/audio_backend
-```
-
-```bash
-PYTHONPATH=src:.venv/lib/python3.12/site-packages ~/.pyenv/versions/lyrics-fitting/bin/python3 -m pytest -q
-```
-
-如已安装 `skill-creator`，可用随 Skill 提供的 `quick_validate.py` 校验 `skills/sonicide-lyrics-fitting/`。
-
-真实 cmudict/pypinyin 测试在依赖缺失时明确跳过；其余测试使用带来源的固定读音，验证规则、缺失处理、事务、版本及审核保护。[实现记录](docs/IMPLEMENTATION.md) 记录验证范围和待完成项，[设计](docs/DESIGN.md) 与 [任务拆分](docs/TASKS.md) 说明后续路线。
+| 入口 | 内容 |
+| --- | --- |
+| [src/lyricraft](src/lyricraft/) | 发音分析、适配检查、版本管理和 CLI |
+| [preview](src/lyricraft/preview/) | 乐谱编译、声库探测与 ONNX 推理 |
+| [examples](examples/) | 原创歌词、改词请求、响应和合成音频 |
+| [tests](tests/) | 命令、数据校验、审核保护和音频回归测试 |
+| [路线图](docs/Lyricraft_Roadmap_v3.md) | 四句播放器、改词对听和后续计划 |
+| [项目约定](AGENTS.md) · [第三方依赖](NOTICE.md) | 贡献规范和依赖说明 |

@@ -150,7 +150,7 @@
 
 ### 6. 工程实现要求
 
-在 Python 项目中新增独立的 `phonetic_substitution` 模块，并集成至 `sonicide-lyrics-fitting` Skill。
+在 Python 项目中新增独立的 `phonetic_substitution` 模块，并集成至 `lyricraft-lyrics-fitting` Skill。
 
 至少包含：
 

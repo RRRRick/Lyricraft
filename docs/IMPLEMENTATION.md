@@ -13,13 +13,13 @@
 
 ## 环境与验证边界
 
-指定解释器 `~/.pyenv/versions/lyrics-fitting/bin/python3`，实际版本 3.12.8。Pydantic 2.11.4 与 pytest 8.3.4 等从本机 wheel 缓存安装到项目 `.venv`，没有更改全局 Python 环境。`scripts/sonicide` 仍由指定解释器执行。
+解释器路径由本地 `.env` 配置，实际版本 3.12.8。Pydantic 2.11.4 与 pytest 8.3.4 等从本机 wheel 缓存安装到项目 `.venv`，没有更改全局 Python 环境。`scripts/lyricraft` 仍由指定解释器执行。
 
 终端下载依赖时 DNS 解析失败，uv/cmudict/pypinyin 无本地缓存，未安装。未生成假的 uv.lock。项目构建后端 hatchling 也尚未下载，因此本轮验证通过仓库 launcher 运行，没有验证标准 wheel 安装。
 
 规则测试和 CLI 流程使用显式 annotation 读音或固定词典夹具；真实词典 smoke tests 单列，依赖缺失时跳过。原创演示中的词不是自动词典查询，全部带 Codex 标注来源。
 
-Skill 已由 skill-creator quick_validate 验证，可通过仓库路径 `skills/sonicide-lyrics-fitting/` 显式使用。
+Skill 已由 skill-creator quick_validate 验证，可通过仓库路径 `skills/lyricraft-lyrics-fitting/` 显式使用。
 
 最新结果：33 项测试通过，2 项真实词典 smoke tests 因缺少 cmudict/pypinyin 跳过；项目 Skill 校验通过。实际运行了指定解释器的 CLI，并完成原创候选、替换请求/响应导入、项目保存和分析报告生成。示例 JSON 交接还包含可重复回放的测试。
 

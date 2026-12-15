@@ -1,4 +1,4 @@
-# SØNICIDE 项目约定
+# Lyricraft 项目约定
 
 ## 创作
 
@@ -11,9 +11,9 @@
 
 ## 工程
 
-- 创作入口：`skills/sonicide-lyrics-fitting/SKILL.md`；本地 CLI：`scripts/sonicide`。不依赖常驻服务。
-- 使用 `~/.pyenv/versions/lyrics-fitting/bin/python3`；uv 管理项目依赖。受限环境的离线验证方式见 README.md。
+- 创作入口：`skills/lyricraft-lyrics-fitting/SKILL.md`；本地 CLI：`scripts/lyricraft`。不依赖常驻服务。
+- 使用 `.env` 中的 `LYRICRAFT_PYTHON`，默认使用项目 `.venv/bin/python`；uv 管理项目依赖。受限环境的离线验证方式见 README.md。
 - 保存前用 Pydantic 校验。JSON 是权威存档；候选内容和反馈历史不可覆盖，修改须创建新版本并注明原因。
-- 运行 `PYTHONPATH=src:.venv/lib/python3.12/site-packages ~/.pyenv/versions/lyrics-fitting/bin/python3 -m pytest` 验证行为。不要将测试中的模拟跟唱结果写进真实歌曲。
+- 运行 `./scripts/python -m pytest` 验证行为。不要将测试中的模拟跟唱结果写进真实歌曲。
 - `VISION/` 是用户预留的歌曲目录。设计与任务放在 `docs/`，原创演示放在 `examples/`。没有针对该歌的任务时不修改 VISION。
 - Spotify 与其他分享链接音频入口属于第二阶段。保留来源模型；不把曲目识别当作已取得完整音频，不把试听片段当作整曲。

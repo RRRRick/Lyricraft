@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+python="${LYRICRAFT_PYTHON:-}"
+# Read one literal path. Never execute the contents of .env.
+if [[ -z "$python" && -f "$root/.env" ]]; then
+    while IFS= read -r line || [[ -n "$line" ]]; do
+        if [[ "$line" == LYRICRAFT_PYTHON=* ]]; then
+            python="${line#*=}"
+            python="${python%$'\r'}"
+            if [[ "$python" == \"*\" || "$python" == \'*\' ]]; then
+                python="${python:1:-1}"
+            fi
+            break
+        fi
+    done < "$root/.env"
+fi
+python="${python:-.venv/bin/python}"
+case "$python" in
+    /*) ;;
+    '~/'*) python="$HOME/${python:2}" ;;
+    *) python="$root/$python" ;;
+esac
+if [[ ! -f "$python" || ! -x "$python" ]]; then
+    printf 'Python unavailable: %s\nRun uv sync --python 3.12 or set LYRICRAFT_PYTHON in %s/.env\n' "$python" "$root" >&2
+    exit 1
+fi
+export PYTHONPATH="$root/src:$root/.venv/lib/python3.12/site-packages${PYTHONPATH:+:$PYTHONPATH}"
+exec "$python" "$@"

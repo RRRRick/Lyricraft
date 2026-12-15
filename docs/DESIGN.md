@@ -1,4 +1,4 @@
-# SØNICIDE 填词工作流设计
+# Lyricraft 填词工作流设计
 
 状态：第一阶段文本工作流已开发；在线依赖安装、真实词典验证和第二阶段待完成，详见 [实现记录](IMPLEMENTATION.md)。依据：根目录 ORIGIN.md、CORE.md。整理日期：2026-11-18。
 
@@ -18,7 +18,7 @@
 
 ```mermaid
 flowchart LR
-    U[用户：歌词、标注、跟唱反馈] --> S[Codex / sonicide-lyrics-fitting Skill]
+    U[用户：歌词、标注、跟唱反馈] --> S[Codex / lyricraft-lyrics-fitting Skill]
     S --> G[A/B/C 创作与 A–F 替换]
     S --> C[Python CLI]
     G --> C
@@ -130,19 +130,19 @@ record_singing_feedback(project, feedback, expected_revision) -> SongProject
 
 ## 7. CLI 与数据交换
 
-命令名称是接口草案，尚不可运行。入口建议 `sonicide`，使用标准库 argparse 减少依赖。
+命令名称是接口草案，尚不可运行。入口建议 `lyricraft`，使用标准库 argparse 减少依赖。
 
 ```text
-sonicide init <project.json>
-sonicide import <input> --format json|markdown|csv --project <project.json>
-sonicide analyze --project <project.json> --section <section-id>
-sonicide compare --project <project.json> --line <line-id>
-sonicide substitute request --project <project.json> --line <line-id>
-sonicide substitute ingest <response.json> --project <project.json>
-sonicide feedback --project <project.json> --candidate <id> --status approved --note <text>
-sonicide reopen --project <project.json> --candidate <id> --reason <text>
-sonicide finalize --project <project.json> --line <id> --candidate <id>
-sonicide export --project <project.json> --format markdown|csv|json --output <path>
+lyricraft init <project.json>
+lyricraft import <input> --format json|markdown|csv --project <project.json>
+lyricraft analyze --project <project.json> --section <section-id>
+lyricraft compare --project <project.json> --line <line-id>
+lyricraft substitute request --project <project.json> --line <line-id>
+lyricraft substitute ingest <response.json> --project <project.json>
+lyricraft feedback --project <project.json> --candidate <id> --status approved --note <text>
+lyricraft reopen --project <project.json> --candidate <id> --reason <text>
+lyricraft finalize --project <project.json> --line <id> --candidate <id>
+lyricraft export --project <project.json> --format markdown|csv|json --output <path>
 ```
 
 分析可输出机器可读 JSON 和供人阅读的报告；输入错误、未知音乐信息和适配风险须区别处理，不把未知信息当程序崩溃。
@@ -156,12 +156,12 @@ sonicide export --project <project.json> --format markdown|csv|json --output <pa
 
 ```text
 AGENTS.md                         # 实现阶段建立的长期创作及工程规则
-skills/sonicide-lyrics-fitting/    # 使用仓库路径显式调用
+skills/lyricraft-lyrics-fitting/    # 使用仓库路径显式调用
   SKILL.md                        # 项目 Skill，按 skill-creator 规范创建
   references/                     # 工作流、候选与反馈模板
 pyproject.toml
 uv.lock
-src/sonicide_lyrics_fitting/
+src/lyricraft/
   cli.py
   models.py
   phonetics/                      # 中英读音与切分适配器
@@ -174,7 +174,7 @@ examples/                         # 原创示例，不使用真实歌曲冒充�
 docs/                             # 设计、任务、依赖评估与使用说明
 ```
 
-解释器固定为 `~/.pyenv/versions/lyrics-fitting/bin/python3`，实际 Python 3.12.8。以 uv 管理依赖；当前受终端 DNS 限制，已从本机缓存建立项目测试环境，但 uv 和词典依赖的在线安装、uv.lock 生成待完成。具体命令见根目录 README。
+解释器由本地配置指定，见 `.env.example`，实际 Python 3.12.8。以 uv 管理依赖；当前受终端 DNS 限制，已从本机缓存建立项目测试环境，但 uv 和词典依赖的在线安装、uv.lock 生成待完成。具体命令见根目录 README。
 
 ## 9. 验收示例与第二阶段接口
 
@@ -223,10 +223,10 @@ attach_audio(source_id, local_path, version_confirmation) -> AudioAsset
 第二阶段 CLI 草案：
 
 ```text
-sonicide source add --project <project.json> --url <share-url>
-sonicide source inspect --project <project.json> --source <id>
-sonicide audio fetch --project <project.json> --source <id>
-sonicide audio attach --project <project.json> --source <id> --file <audio-path>
+lyricraft source add --project <project.json> --url <share-url>
+lyricraft source inspect --project <project.json> --source <id>
+lyricraft audio fetch --project <project.json> --source <id>
+lyricraft audio attach --project <project.json> --source <id> --file <audio-path>
 ```
 
 尚未实现或实测任何平台链接。Spotify 验收标准是曲目标识与独立音频绑定流程，不是从 Spotify 下载完整歌曲。

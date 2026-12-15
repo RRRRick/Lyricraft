@@ -3,14 +3,14 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "sonicide-lyrics-fitting"
+name = "lyricraft"
 version = "0.1.0"
-description = "Human-reviewed bilingual lyrics fitting for SØNICIDE"
+description = "Bilingual lyric adaptation and singing previews"
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.10,<3", "cmudict>=1.1,<2", "pypinyin>=0.55,<1"]
 
 [project.scripts]
-sonicide = "sonicide_lyrics_fitting.cli:main"
+lyricraft = "lyricraft.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8,<10", "pyyaml>=6,<7"]
@@ -19,4 +19,4 @@ dev = ["pytest>=8,<10", "pyyaml>=6,<7"]
 testpaths = ["tests"]
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/sonicide_lyrics_fitting"]
+packages = ["src/lyricraft"]

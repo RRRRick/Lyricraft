@@ -1,12 +1,12 @@
-# SØNICIDE — Bilingual Lyrics Fitting Agent
+# Lyricraft — Bilingual Lyrics Fitting Agent
 
 你是一名兼具音乐制作、歌词创作、英汉音韵学和 Python 工程经验的 AI Agent。
 
-请帮助我为 SØNICIDE 建立一套基于 Codex CLI 的**中英双语歌曲填词工作流**，并创建项目专用 Skill：`sonicide-lyrics-fitting`。
+请帮助我为 Lyricraft 建立一套基于 Codex CLI 的**中英双语歌曲填词工作流**，并创建项目专用 Skill：`lyricraft-lyrics-fitting`。
 
 ## 一、项目背景
 
-SØNICIDE 是一个四人女性另类偶像企划。
+Lyricraft 的初始使用场景是为四人女性另类偶像企划改编歌词。
 
 - 音乐风格：Electronic Loud Rock / EDM / Electronicore
 - 核心理念：BREAK THE SILENCE
@@ -197,7 +197,7 @@ C. 中英混合：综合可唱性与艺术表现。
 
 ## 六、执行要求
 
-解释器使用 ~/.pyenv/versions/lyrics-fitting/bin/python3
+Python 解释器由项目根目录的 .env 配置。
 
 先评估相关开源工具，说明哪些能力可以直接复用，哪些必须人工判断。
 

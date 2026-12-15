@@ -1,7 +1,7 @@
 """Real dependency smoke tests; skipped, never substituted, when packages are absent."""
 import pytest
 
-from sonicide_lyrics_fitting.phonetics import extract_phonetic_features
+from lyricraft.phonetics import extract_phonetic_features
 
 
 def test_real_cmudict_backend():
